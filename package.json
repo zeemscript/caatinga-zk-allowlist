@@ -1,0 +1,31 @@
+{
+  "name": "caatinga-zk-allowlist",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "zk:build": "ctg zk build main --embed-vk",
+    "zk:prove": "ctg zk prove main",
+    "build": "ctg build verifier && ctg build allowlist",
+    "deploy": "ctg deploy --source ${CAATINGA_SOURCE:-alice}",
+    "doctor": "ctg doctor",
+    "allowlist:build": "node scripts/build-allowlist.mjs",
+    "allowlist:input": "node scripts/make-proof-input.mjs",
+    "allowlist:gen-tests": "node scripts/gen-test-vectors.mjs",
+    "allowlist:redeem": "node scripts/redeem.mjs",
+    "demo": "bash scripts/demo.sh",
+    "test": "npm run test:js && npm run test:rust",
+    "test:js": "vitest run",
+    "test:rust": "cargo test --manifest-path contracts/verifier/Cargo.toml && cargo test --manifest-path contracts/allowlist/Cargo.toml"
+  },
+  "dependencies": {
+    "@caatinga/zk": "^3.14.0"
+  },
+  "devDependencies": {
+    "@caatinga/cli": "^3.14.0",
+    "@caatinga/core": "^3.14.0",
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.1.7",
+    "vitest": "^5.1.2"
+  }
+}
