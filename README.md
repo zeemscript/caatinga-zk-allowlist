@@ -47,18 +47,18 @@ to it.
 
 ```mermaid
 flowchart LR
-    subgraph Off-chain
-        S[Member's secret] -->|Poseidon domain tag 0| C[Commitment = leaf]
-        S -->|Poseidon domain tag 1| N[nullifierHash]
-        C --> T[256-leaf Merkle tree]
-        T --> R[root]
-        S --> P[Groth16 proof generation]
+    subgraph offchain["Off-chain (member's machine)"]
+        S["Member's secret"] -->|"Poseidon(secret, 0)"| C["Commitment = leaf"]
+        S -->|"Poseidon(secret, 1)"| N["nullifierHash"]
+        C --> T["256-leaf Merkle tree"]
+        T --> R["root"]
+        S --> P["Groth16 proof generation"]
         R --> P
     end
-    P -->|proof, nullifierHash, root| A
-    subgraph On-chain, Soroban
-        A[allowlist contract] -->|cross-call verify_proof_embedded| V[verifier contract<br/>Caatinga groth16_verifier]
-        A -->|record nullifierHash once| NDB[(nullifier set)]
+    P -->|"proof + nullifierHash + root"| A
+    subgraph onchain["On-chain (Soroban, Stellar testnet)"]
+        A["allowlist contract"] -->|"cross-call verify_proof_embedded"| V["verifier contract<br/>Caatinga groth16_verifier"]
+        A -->|"record nullifierHash once"| NDB[("nullifier set")]
     end
 ```
 
